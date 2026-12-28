@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.94SVN scan initiated Mon Dec 28 04:17:06 2026 as: nmap -n -Pn -sS -p- -&#45;min-rate 4000 -&#45;max-retries 2 -&#45;reason -oA sonuclar/sonra/ham/3_dmz_lan 10.10.10.20 10.10.20.1 -->
+<nmaprun scanner="nmap" args="nmap -n -Pn -sS -p- -&#45;min-rate 4000 -&#45;max-retries 2 -&#45;reason -oA sonuclar/sonra/ham/3_dmz_lan 10.10.10.20 10.10.20.1" start="1798420626" startstr="Mon Dec 28 04:17:06 2026" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="65535" services="1-65535"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.10.20.1" addrtype="ipv4"/>
+<address addr="72:39:33:13:61:FD" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1798420626" endtime="1798420659"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.10.10.20" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="65534">
+<extrareasons reason="no-response" count="65534" proto="tcp" ports="1-3305,3307-65535"/>
+</extraports>
+<port protocol="tcp" portid="3306"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="mysql" method="table" conf="3"/></port>
+</ports>
+<times srtt="61" rttvar="16" to="100000"/>
+</host>
+<host starttime="1798420659" endtime="1798420692"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.10.20.1" addrtype="ipv4"/>
+<address addr="72:39:33:13:61:FD" addrtype="mac"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="65535">
+<extrareasons reason="no-response" count="65535" proto="tcp" ports="1-65535"/>
+</extraports>
+</ports>
+<times srtt="31" rttvar="5000" to="100000"/>
+</host>
+<runstats><finished time="1798420692" timestr="Mon Dec 28 04:18:12 2026" summary="Nmap done at Mon Dec 28 04:18:12 2026; 2 IP addresses (2 hosts up) scanned in 66.03 seconds" elapsed="66.03" exit="success"/><hosts up="2" down="0" total="2"/>
+</runstats>
+</nmaprun>

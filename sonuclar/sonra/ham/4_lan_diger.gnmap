@@ -1,0 +1,10 @@
+# Nmap 7.94SVN scan initiated Mon Dec 28 04:18:12 2026 as: nmap -n -Pn -sS -p- --min-rate 4000 --max-retries 2 --reason -oA sonuclar/sonra/ham/4_lan_diger 10.10.20.10 10.10.20.53 10.10.10.1 203.0.113.80
+Host: 10.10.20.10 ()	Status: Up
+Host: 10.10.20.10 ()	Ports: 80/open/tcp//http///, 443/open/tcp//https///	Ignored State: filtered (65533)
+Host: 10.10.20.53 ()	Status: Up
+Host: 10.10.20.53 ()	Ports: 53/open/tcp//domain///	Ignored State: filtered (65534)
+Host: 203.0.113.80 ()	Status: Up
+Host: 203.0.113.80 ()	Ports: 80/open/tcp//http///, 443/open/tcp//https///	Ignored State: filtered (65533)
+Host: 10.10.10.1 ()	Status: Up
+Host: 10.10.10.1 ()	Ports: 	Ignored State: filtered (65535)
+# Nmap done at Mon Dec 28 04:20:24 2026 -- 4 IP addresses (4 hosts up) scanned in 131.63 seconds

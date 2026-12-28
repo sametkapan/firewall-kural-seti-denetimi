@@ -1,0 +1,27 @@
+# Nmap 7.94SVN scan initiated Mon Dec 28 04:14:29 2026 as: nmap -n -Pn -sS -p- --min-rate 4000 --max-retries 2 --reason -oA sonuclar/once/ham/2_wan_ic_aglar 10.10.20.10 10.10.20.53 10.10.10.20
+Nmap scan report for 10.10.20.10
+Host is up, received user-set (0.0000070s latency).
+Not shown: 65530 closed tcp ports (reset)
+PORT     STATE SERVICE REASON
+21/tcp   open  ftp     syn-ack ttl 63
+22/tcp   open  ssh     syn-ack ttl 63
+80/tcp   open  http    syn-ack ttl 63
+443/tcp  open  https   syn-ack ttl 63
+6379/tcp open  redis   syn-ack ttl 63
+
+Nmap scan report for 10.10.20.53
+Host is up, received user-set (0.0000070s latency).
+Not shown: 65533 closed tcp ports (reset)
+PORT   STATE SERVICE REASON
+22/tcp open  ssh     syn-ack ttl 63
+53/tcp open  domain  syn-ack ttl 63
+
+Nmap scan report for 10.10.10.20
+Host is up, received user-set (0.0000060s latency).
+Not shown: 65532 closed tcp ports (reset)
+PORT     STATE SERVICE      REASON
+22/tcp   open  ssh          syn-ack ttl 63
+445/tcp  open  microsoft-ds syn-ack ttl 63
+3306/tcp open  mysql        syn-ack ttl 63
+
+# Nmap done at Mon Dec 28 04:14:31 2026 -- 3 IP addresses (3 hosts up) scanned in 2.03 seconds

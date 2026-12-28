@@ -1,0 +1,10 @@
+# Nmap 7.94SVN scan initiated Mon Dec 28 04:14:32 2026 as: nmap -n -Pn -sS -p- --min-rate 4000 --max-retries 2 --reason -oA sonuclar/once/ham/4_lan_diger 10.10.20.10 10.10.20.53 10.10.10.1 203.0.113.80
+Host: 10.10.20.10 ()	Status: Up
+Host: 10.10.20.10 ()	Ports: 21/open/tcp//ftp///, 22/open/tcp//ssh///, 80/open/tcp//http///, 443/open/tcp//https///, 6379/open/tcp//redis///	Ignored State: closed (65530)
+Host: 10.10.20.53 ()	Status: Up
+Host: 10.10.20.53 ()	Ports: 22/open/tcp//ssh///, 53/open/tcp//domain///	Ignored State: closed (65533)
+Host: 203.0.113.80 ()	Status: Up
+Host: 203.0.113.80 ()	Ports: 25/open/tcp//smtp///, 53/open/tcp//domain///, 80/open/tcp//http///, 443/open/tcp//https///, 4444/open/tcp//krb524///	Ignored State: closed (65530)
+Host: 10.10.10.1 ()	Status: Up
+Host: 10.10.10.1 ()	Ports: 22/open/tcp//ssh///, 8443/open/tcp//https-alt///	Ignored State: closed (65533)
+# Nmap done at Mon Dec 28 04:14:35 2026 -- 4 IP addresses (4 hosts up) scanned in 2.66 seconds

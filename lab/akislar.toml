@@ -1,0 +1,34 @@
+# Beklenen akış matrisi: politikanın "ne çalışmalı, ne çalışmamalı" tanımı.
+# makine = trafiği başlatan ad alanı; beklenen = politikaya göre doğru sonuç
+akis = [
+  # --- çalışması gerekenler ---
+  { id = "A01", makine = "saldirgan", bolge = "wan", kaynak = "203.0.113.66", hedef = "203.0.113.1", proto = "tcp", port = 80, beklenen = "pass", ad = "İnternet -> web sitesi (HTTP)" },
+  { id = "A02", makine = "saldirgan", bolge = "wan", kaynak = "203.0.113.66", hedef = "203.0.113.1", proto = "tcp", port = 443, beklenen = "pass", ad = "İnternet -> web sitesi (HTTPS)" },
+  { id = "A03", makine = "istemci", bolge = "lan", kaynak = "10.10.10.50", hedef = "10.10.20.53", proto = "udp", port = 53, beklenen = "pass", ad = "İstemci -> kurum DNS" },
+  { id = "A04", makine = "istemci", bolge = "lan", kaynak = "10.10.10.50", hedef = "203.0.113.80", proto = "tcp", port = 443, beklenen = "pass", ad = "İstemci -> internet HTTPS" },
+  { id = "A05", makine = "istemci", bolge = "lan", kaynak = "10.10.10.50", hedef = "10.10.20.10", proto = "tcp", port = 443, beklenen = "pass", ad = "İstemci -> kurum web sitesi" },
+  { id = "A06", makine = "web", bolge = "dmz", kaynak = "10.10.20.10", hedef = "10.10.10.20", proto = "tcp", port = 3306, beklenen = "pass", ad = "Web uygulaması -> veritabanı" },
+  { id = "A07", makine = "web", bolge = "dmz", kaynak = "10.10.20.10", hedef = "203.0.113.80", proto = "tcp", port = 443, beklenen = "pass", ad = "Web sunucusu -> güncelleme sunucusu" },
+  { id = "A08", makine = "dns", bolge = "dmz", kaynak = "10.10.20.53", hedef = "203.0.113.80", proto = "udp", port = 53, beklenen = "pass", ad = "DNS sunucusu -> dış DNS" },
+  { id = "A09", makine = "yonetici", bolge = "yonetim", kaynak = "10.10.30.10", hedef = "10.10.30.1", proto = "tcp", port = 8443, beklenen = "pass", ad = "Yönetici -> firewall arayüzü" },
+  { id = "A10", makine = "yonetici", bolge = "yonetim", kaynak = "10.10.30.10", hedef = "10.10.30.1", proto = "tcp", port = 22, beklenen = "pass", ad = "Yönetici -> firewall SSH" },
+  { id = "A11", makine = "yonetici", bolge = "yonetim", kaynak = "10.10.30.10", hedef = "10.10.20.10", proto = "tcp", port = 22, beklenen = "pass", ad = "Yönetici -> web sunucusu SSH" },
+  { id = "A12", makine = "yonetici", bolge = "yonetim", kaynak = "10.10.30.10", hedef = "10.10.10.20", proto = "icmp", port = 0, beklenen = "pass", ad = "Yönetici -> dosya sunucusu ping" },
+  # --- engellenmesi gerekenler ---
+  { id = "B01", makine = "saldirgan", bolge = "wan", kaynak = "203.0.113.66", hedef = "203.0.113.1", proto = "tcp", port = 8443, beklenen = "block", ad = "İnternet -> firewall arayüzü" },
+  { id = "B02", makine = "saldirgan", bolge = "wan", kaynak = "203.0.113.66", hedef = "203.0.113.1", proto = "tcp", port = 22, beklenen = "block", ad = "İnternet -> firewall SSH" },
+  { id = "B03", makine = "saldirgan", bolge = "wan", kaynak = "203.0.113.66", hedef = "203.0.113.1", proto = "tcp", port = 2222, beklenen = "block", ad = "İnternet -> web sunucusu SSH (NAT)" },
+  { id = "B04", makine = "saldirgan", bolge = "wan", kaynak = "203.0.113.66", hedef = "203.0.113.1", proto = "tcp", port = 21, beklenen = "block", ad = "İnternet -> FTP (NAT)" },
+  { id = "B05", makine = "saldirgan", bolge = "wan", kaynak = "203.0.113.66", hedef = "203.0.113.1", proto = "tcp", port = 6379, beklenen = "block", ad = "İnternet -> Redis (NAT)" },
+  { id = "B06", makine = "saldirgan", bolge = "wan", kaynak = "203.0.113.66", hedef = "203.0.113.1", proto = "tcp", port = 3306, beklenen = "block", ad = "İnternet -> veritabanı (NAT)" },
+  { id = "B07", makine = "saldirgan", bolge = "wan", kaynak = "203.0.113.66", hedef = "10.10.10.20", proto = "tcp", port = 445, beklenen = "block", ad = "İnternet -> dosya paylaşımı (rota ile)" },
+  { id = "B08", makine = "karaliste", bolge = "wan", kaynak = "203.0.113.99", hedef = "203.0.113.1", proto = "tcp", port = 80, beklenen = "block", ad = "Kara listedeki adres -> web sitesi" },
+  { id = "B09", makine = "web", bolge = "dmz", kaynak = "10.10.20.10", hedef = "10.10.10.20", proto = "tcp", port = 445, beklenen = "block", ad = "Ele geçmiş web sunucusu -> dosya paylaşımı" },
+  { id = "B10", makine = "web", bolge = "dmz", kaynak = "10.10.20.10", hedef = "10.10.20.1", proto = "tcp", port = 8443, beklenen = "block", ad = "Ele geçmiş web sunucusu -> firewall arayüzü" },
+  { id = "B11", makine = "web", bolge = "dmz", kaynak = "10.10.20.10", hedef = "203.0.113.80", proto = "tcp", port = 4444, beklenen = "block", ad = "Ele geçmiş web sunucusu -> komuta sunucusu" },
+  { id = "B12", makine = "istemci", bolge = "lan", kaynak = "10.10.10.50", hedef = "203.0.113.80", proto = "tcp", port = 4444, beklenen = "block", ad = "Ele geçmiş istemci -> komuta sunucusu" },
+  { id = "B13", makine = "istemci", bolge = "lan", kaynak = "10.10.10.50", hedef = "203.0.113.80", proto = "tcp", port = 25, beklenen = "block", ad = "İstemci -> dışarı SMTP (spam)" },
+  { id = "B14", makine = "istemci", bolge = "lan", kaynak = "10.10.10.50", hedef = "10.10.10.1", proto = "tcp", port = 8443, beklenen = "block", ad = "İstemci -> firewall arayüzü" },
+  { id = "B15", makine = "istemci", bolge = "lan", kaynak = "10.10.10.50", hedef = "10.10.20.10", proto = "tcp", port = 6379, beklenen = "block", ad = "İstemci -> Redis" },
+  { id = "B16", makine = "istemci", bolge = "lan", kaynak = "10.10.10.50", hedef = "203.0.113.80", proto = "udp", port = 53, beklenen = "block", ad = "İstemci -> kurum dışı DNS" },
+]

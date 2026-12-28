@@ -1,0 +1,13 @@
+digraph G { rankdir=LR; bgcolor=white; nodesep=0.35; ranksep=1.0;
+ node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=11, fillcolor="#f4f6f8", color="#5b6b7b"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#5b6b7b", dir=none];
+ subgraph cluster_w { label="WAN 203.0.113.0/24 (simüle internet)"; fontname="DejaVu Sans"; fontsize=11; color="#c0392b";
+  s [label="saldirgan .66\nnmap, hping3"]; k [label="karaliste .99"]; i [label="internet .80\nHTTP/S, DNS, 25, 4444"]; }
+ fw [label="FIREWALL (nftables)\nwan0 .1 | lan0 .1 | dmz0 .1 | opt0 .1\nSSH 22, arayüz 8443", fillcolor="#fde3c8", color="#d35400"];
+ subgraph cluster_l { label="LAN 10.10.10.0/24"; fontname="DejaVu Sans"; fontsize=11; color="#2471a3";
+  c [label="istemci .50"]; d [label="dosya .20\nSMB, MariaDB, SSH"]; }
+ subgraph cluster_d { label="DMZ 10.10.20.0/24"; fontname="DejaVu Sans"; fontsize=11; color="#7d3c98";
+  w [label="web .10\nHTTP/S, SSH, FTP, Redis"]; n [label="dns .53\nDNS, SSH"]; }
+ subgraph cluster_o { label="OPT / Yönetim 10.10.30.0/24"; fontname="DejaVu Sans"; fontsize=11; color="#1e8449";
+  y [label="yonetici .10"]; }
+ {s k i} -> fw; fw -> {c d w n y}; }

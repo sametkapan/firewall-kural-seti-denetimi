@@ -1,0 +1,191 @@
+# ÖNCE: kasten gevşek bırakılmış örnek kural seti (YALNIZCA izole laboratuvar için!)
+# Değerlendirme yukarıdan aşağıya, ilk eşleşen kural geçerlidir (pfSense/OPNsense mantığı).
+# Her kural, trafiğin firewall'a GİRDİĞİ arayüzde (bolge) değerlendirilir; NAT filtrelemeden önce uygulanır.
+
+[genel]
+ad = "Gevşek kural seti"
+varsayilan = "pass"
+
+[bolgeler]
+wan = "wan0"
+lan = "lan0"
+dmz = "dmz0"
+yonetim = "opt0"
+
+[takma_ad]
+firewall = ["203.0.113.1", "10.10.10.1", "10.10.20.1", "10.10.30.1"]
+lan_ag = ["10.10.10.0/24"]
+dmz_ag = ["10.10.20.0/24"]
+web_sunucu = ["10.10.20.10"]
+dosya_sunucu = ["10.10.10.20"]
+kara_liste = ["203.0.113.99"]
+
+[[nat]]
+id = "N1"
+port = 80
+hedef = "10.10.20.10"
+hedef_port = 80
+aciklama = "web"
+[[nat]]
+id = "N2"
+port = 443
+hedef = "10.10.20.10"
+hedef_port = 443
+aciklama = "web ssl"
+[[nat]]
+id = "N3"
+port = 2222
+hedef = "10.10.20.10"
+hedef_port = 22
+aciklama = ""
+[[nat]]
+id = "N4"
+port = 21
+hedef = "10.10.20.10"
+hedef_port = 21
+aciklama = "ftp"
+[[nat]]
+id = "N5"
+port = 6379
+hedef = "10.10.20.10"
+hedef_port = 6379
+aciklama = "test"
+[[nat]]
+id = "N6"
+port = 3306
+hedef = "10.10.10.20"
+hedef_port = 3306
+aciklama = "geliştirici evden bağlanacak"
+
+[[kural]]
+id = "E01"
+eylem = "pass"
+bolge = "wan"
+kaynak = "any"
+hedef = "web_sunucu"
+protokol = "tcp"
+port = "80,443"
+log = false
+aciklama = "web"
+
+[[kural]]
+id = "E02"
+eylem = "pass"
+bolge = "wan"
+kaynak = "any"
+hedef = "firewall"
+protokol = "tcp"
+port = "22,8443"
+log = false
+aciklama = "uzaktan yönetim"
+
+[[kural]]
+id = "E03"
+eylem = "pass"
+bolge = "wan"
+kaynak = "any"
+hedef = "dmz_ag"
+protokol = "tcp"
+port = "1-65535"
+log = false
+aciklama = "geçici, sonra daralt"
+
+[[kural]]
+id = "E04"
+eylem = "block"
+bolge = "wan"
+kaynak = "kara_liste"
+hedef = "any"
+protokol = "any"
+port = "any"
+log = false
+aciklama = "kara liste"
+
+[[kural]]
+id = "E05"
+eylem = "pass"
+bolge = "wan"
+kaynak = "any"
+hedef = "dosya_sunucu"
+protokol = "tcp"
+port = "445,3306"
+log = false
+aciklama = ""
+
+[[kural]]
+id = "E06"
+eylem = "pass"
+bolge = "lan"
+kaynak = "any"
+hedef = "any"
+protokol = "any"
+port = "any"
+log = false
+aciklama = ""
+
+[[kural]]
+id = "E07"
+eylem = "block"
+bolge = "lan"
+kaynak = "lan_ag"
+hedef = "any"
+protokol = "tcp"
+port = "25,4444"
+log = false
+aciklama = "dışarı spam/uzak kabuk engeli"
+
+[[kural]]
+id = "E08"
+eylem = "pass"
+bolge = "lan"
+kaynak = "lan_ag"
+hedef = "any"
+protokol = "udp"
+port = "53"
+log = false
+aciklama = "dns"
+
+[[kural]]
+id = "E09"
+eylem = "pass"
+bolge = "dmz"
+kaynak = "dmz_ag"
+hedef = "lan_ag"
+protokol = "any"
+port = "any"
+log = false
+aciklama = "web db'ye erişsin"
+
+[[kural]]
+id = "E10"
+aktif = false
+eylem = "pass"
+bolge = "wan"
+kaynak = "any"
+hedef = "dosya_sunucu"
+protokol = "tcp"
+port = "3389"
+log = false
+aciklama = "eski rdp"
+
+[[kural]]
+id = "E11"
+eylem = "pass"
+bolge = "yonetim"
+kaynak = "any"
+hedef = "any"
+protokol = "any"
+port = "any"
+log = false
+aciklama = "yönetim"
+
+[[kural]]
+id = "E12"
+eylem = "pass"
+bolge = "any"
+kaynak = "any"
+hedef = "any"
+protokol = "any"
+port = "any"
+log = false
+aciklama = "test - silinecek"

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.94SVN scan initiated Mon Dec 28 04:15:27 2026 as: nmap -n -Pn -sS -p- -&#45;min-rate 4000 -&#45;max-retries 2 -&#45;reason -oA sonuclar/sonra/ham/2_wan_ic_aglar 10.10.20.10 10.10.20.53 10.10.10.20 -->
+<nmaprun scanner="nmap" args="nmap -n -Pn -sS -p- -&#45;min-rate 4000 -&#45;max-retries 2 -&#45;reason -oA sonuclar/sonra/ham/2_wan_ic_aglar 10.10.20.10 10.10.20.53 10.10.10.20" start="1798420527" startstr="Mon Dec 28 04:15:27 2026" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="65535" services="1-65535"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1798420527" endtime="1798420626"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.10.20.10" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="65533">
+<extrareasons reason="no-response" count="65533" proto="tcp" ports="1-79,81-442,444-65535"/>
+</extraports>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="http" method="table" conf="3"/></port>
+<port protocol="tcp" portid="443"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="https" method="table" conf="3"/></port>
+</ports>
+<times srtt="59" rttvar="3" to="100000"/>
+</host>
+<host starttime="1798420527" endtime="1798420626"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.10.20.53" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="65535">
+<extrareasons reason="no-response" count="65535" proto="tcp" ports="1-65535"/>
+</extraports>
+</ports>
+</host>
+<host starttime="1798420527" endtime="1798420626"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="10.10.10.20" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="65535">
+<extrareasons reason="no-response" count="65535" proto="tcp" ports="1-65535"/>
+</extraports>
+</ports>
+</host>
+<runstats><finished time="1798420626" timestr="Mon Dec 28 04:17:06 2026" summary="Nmap done at Mon Dec 28 04:17:06 2026; 3 IP addresses (3 hosts up) scanned in 98.55 seconds" elapsed="98.55" exit="success"/><hosts up="3" down="0" total="3"/>
+</runstats>
+</nmaprun>

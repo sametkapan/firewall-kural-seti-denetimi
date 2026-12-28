@@ -1,0 +1,19 @@
+# Nmap 7.94SVN scan initiated Mon Dec 28 04:15:27 2026 as: nmap -n -Pn -sS -p- --min-rate 4000 --max-retries 2 --reason -oA sonuclar/sonra/ham/2_wan_ic_aglar 10.10.20.10 10.10.20.53 10.10.10.20
+Nmap scan report for 10.10.20.10
+Host is up, received user-set (0.000059s latency).
+Not shown: 65533 filtered tcp ports (no-response)
+PORT    STATE SERVICE REASON
+80/tcp  open  http    syn-ack ttl 63
+443/tcp open  https   syn-ack ttl 63
+
+Nmap scan report for 10.10.20.53
+Host is up, received user-set.
+All 65535 scanned ports on 10.10.20.53 are in ignored states.
+Not shown: 65535 filtered tcp ports (no-response)
+
+Nmap scan report for 10.10.10.20
+Host is up, received user-set.
+All 65535 scanned ports on 10.10.10.20 are in ignored states.
+Not shown: 65535 filtered tcp ports (no-response)
+
+# Nmap done at Mon Dec 28 04:17:06 2026 -- 3 IP addresses (3 hosts up) scanned in 98.55 seconds

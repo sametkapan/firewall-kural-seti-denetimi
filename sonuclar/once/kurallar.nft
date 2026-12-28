@@ -1,0 +1,47 @@
+#!/usr/sbin/nft -f
+# Gevşek kural seti - kural_denetimi tarafından üretildi, elle düzenlemeyin
+flush ruleset
+table inet fw {
+  chain kurallar {
+    iifname "wan0" ip daddr { 10.10.20.10/32 } meta l4proto { tcp } th dport { 80, 443 } counter accept comment "E01"
+    iifname "wan0" ip daddr { 203.0.113.1/32, 10.10.10.1/32, 10.10.20.1/32, 10.10.30.1/32 } meta l4proto { tcp } th dport { 22, 8443 } counter accept comment "E02"
+    iifname "wan0" ip daddr { 10.10.20.0/24 } meta l4proto { tcp } th dport { 1-65535 } counter accept comment "E03"
+    iifname "wan0" ip saddr { 203.0.113.99/32 } counter drop comment "E04"
+    iifname "wan0" ip daddr { 10.10.10.20/32 } meta l4proto { tcp } th dport { 445, 3306 } counter accept comment "E05"
+    iifname "lan0" counter accept comment "E06"
+    iifname "lan0" ip saddr { 10.10.10.0/24 } meta l4proto { tcp } th dport { 25, 4444 } counter drop comment "E07"
+    iifname "lan0" ip saddr { 10.10.10.0/24 } meta l4proto { udp } th dport { 53 } counter accept comment "E08"
+    iifname "dmz0" ip saddr { 10.10.20.0/24 } ip daddr { 10.10.10.0/24 } counter accept comment "E09"
+    # E10 devre dışı: eski rdp
+    iifname "opt0" counter accept comment "E11"
+    counter accept comment "E12"
+  }
+  chain input {
+    type filter hook input priority filter; policy accept;
+    iifname "lo" accept
+    ct state established,related accept
+    ct state invalid drop
+    jump kurallar
+  }
+  chain forward {
+    type filter hook forward priority filter; policy accept;
+    ct state established,related accept
+    ct state invalid drop
+    jump kurallar
+  }
+}
+table ip nat {
+  chain prerouting {
+    type nat hook prerouting priority dstnat;
+    iifname "wan0" ip daddr 203.0.113.1 tcp dport 80 dnat to 10.10.20.10:80 comment "N1"
+    iifname "wan0" ip daddr 203.0.113.1 tcp dport 443 dnat to 10.10.20.10:443 comment "N2"
+    iifname "wan0" ip daddr 203.0.113.1 tcp dport 2222 dnat to 10.10.20.10:22 comment "N3"
+    iifname "wan0" ip daddr 203.0.113.1 tcp dport 21 dnat to 10.10.20.10:21 comment "N4"
+    iifname "wan0" ip daddr 203.0.113.1 tcp dport 6379 dnat to 10.10.20.10:6379 comment "N5"
+    iifname "wan0" ip daddr 203.0.113.1 tcp dport 3306 dnat to 10.10.10.20:3306 comment "N6"
+  }
+  chain postrouting {
+    type nat hook postrouting priority srcnat;
+    oifname "wan0" ip saddr 10.10.0.0/16 masquerade
+  }
+}

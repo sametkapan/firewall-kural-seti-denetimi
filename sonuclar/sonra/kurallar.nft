@@ -1,0 +1,57 @@
+#!/usr/sbin/nft -f
+# Sıkılaştırılmış kural seti - kural_denetimi tarafından üretildi, elle düzenlemeyin
+flush ruleset
+table inet fw {
+  chain kurallar {
+    iifname "wan0" ip saddr { 203.0.113.99/32 } limit rate 20/second burst 50 packets log prefix "FW S01 RED "
+    iifname "wan0" ip saddr { 203.0.113.99/32 } counter drop comment "S01"
+    iifname "wan0" ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } limit rate 20/second burst 50 packets log prefix "FW S02 RED "
+    iifname "wan0" ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } counter drop comment "S02"
+    iifname "wan0" ip daddr { 10.10.20.10/32 } meta l4proto { tcp } th dport { 80, 443 } limit rate 20/second burst 50 packets log prefix "FW S03 IZIN "
+    iifname "wan0" ip daddr { 10.10.20.10/32 } meta l4proto { tcp } th dport { 80, 443 } counter accept comment "S03"
+    iifname "opt0" ip saddr { 10.10.30.10/32 } ip daddr { 203.0.113.1/32, 10.10.10.1/32, 10.10.20.1/32, 10.10.30.1/32 } meta l4proto { tcp } th dport { 22, 8443 } limit rate 20/second burst 50 packets log prefix "FW S04 IZIN "
+    iifname "opt0" ip saddr { 10.10.30.10/32 } ip daddr { 203.0.113.1/32, 10.10.10.1/32, 10.10.20.1/32, 10.10.30.1/32 } meta l4proto { tcp } th dport { 22, 8443 } counter accept comment "S04"
+    iifname "opt0" ip saddr { 10.10.30.10/32 } ip daddr { 10.10.20.10/32, 10.10.20.53/32, 10.10.10.20/32 } meta l4proto { tcp } th dport { 22 } limit rate 20/second burst 50 packets log prefix "FW S05 IZIN "
+    iifname "opt0" ip saddr { 10.10.30.10/32 } ip daddr { 10.10.20.10/32, 10.10.20.53/32, 10.10.10.20/32 } meta l4proto { tcp } th dport { 22 } counter accept comment "S05"
+    iifname "lan0" ip saddr { 10.10.10.0/24 } ip daddr { 10.10.20.53/32 } meta l4proto { tcp, udp } th dport { 53 } limit rate 20/second burst 50 packets log prefix "FW S06 IZIN "
+    iifname "lan0" ip saddr { 10.10.10.0/24 } ip daddr { 10.10.20.53/32 } meta l4proto { tcp, udp } th dport { 53 } counter accept comment "S06"
+    iifname "lan0" ip saddr { 10.10.10.0/24 } ip daddr { 10.10.20.10/32 } meta l4proto { tcp } th dport { 80, 443 } limit rate 20/second burst 50 packets log prefix "FW S07 IZIN "
+    iifname "lan0" ip saddr { 10.10.10.0/24 } ip daddr { 10.10.20.10/32 } meta l4proto { tcp } th dport { 80, 443 } counter accept comment "S07"
+    iifname "lan0" ip saddr { 10.10.10.0/24 } ip daddr != { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } meta l4proto { tcp } th dport { 80, 443 } limit rate 20/second burst 50 packets log prefix "FW S08 IZIN "
+    iifname "lan0" ip saddr { 10.10.10.0/24 } ip daddr != { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } meta l4proto { tcp } th dport { 80, 443 } counter accept comment "S08"
+    iifname "dmz0" ip saddr { 10.10.20.10/32 } ip daddr { 10.10.10.20/32 } meta l4proto { tcp } th dport { 3306 } limit rate 20/second burst 50 packets log prefix "FW S09 IZIN "
+    iifname "dmz0" ip saddr { 10.10.20.10/32 } ip daddr { 10.10.10.20/32 } meta l4proto { tcp } th dport { 3306 } counter accept comment "S09"
+    iifname "dmz0" ip saddr { 10.10.20.53/32 } ip daddr != { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } meta l4proto { tcp, udp } th dport { 53 } limit rate 20/second burst 50 packets log prefix "FW S10 IZIN "
+    iifname "dmz0" ip saddr { 10.10.20.53/32 } ip daddr != { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } meta l4proto { tcp, udp } th dport { 53 } counter accept comment "S10"
+    iifname "dmz0" ip saddr { 10.10.20.10/32 } ip daddr { 203.0.113.80/32 } meta l4proto { tcp } th dport { 443 } limit rate 20/second burst 50 packets log prefix "FW S11 IZIN "
+    iifname "dmz0" ip saddr { 10.10.20.10/32 } ip daddr { 203.0.113.80/32 } meta l4proto { tcp } th dport { 443 } counter accept comment "S11"
+    iifname "opt0" ip saddr { 10.10.30.10/32 } meta l4proto icmp limit rate 20/second burst 50 packets log prefix "FW S12 IZIN "
+    iifname "opt0" ip saddr { 10.10.30.10/32 } meta l4proto icmp counter accept comment "S12"
+    limit rate 20/second burst 50 packets log prefix "FW S99 RED "
+    counter drop comment "S99"
+  }
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iifname "lo" accept
+    ct state established,related accept
+    ct state invalid drop
+    jump kurallar
+  }
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    jump kurallar
+  }
+}
+table ip nat {
+  chain prerouting {
+    type nat hook prerouting priority dstnat;
+    iifname "wan0" ip daddr 203.0.113.1 tcp dport 80 dnat to 10.10.20.10:80 comment "N1"
+    iifname "wan0" ip daddr 203.0.113.1 tcp dport 443 dnat to 10.10.20.10:443 comment "N2"
+  }
+  chain postrouting {
+    type nat hook postrouting priority srcnat;
+    oifname "wan0" ip saddr 10.10.0.0/16 masquerade
+  }
+}

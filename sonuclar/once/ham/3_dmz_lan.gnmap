@@ -1,0 +1,6 @@
+# Nmap 7.94SVN scan initiated Mon Dec 28 04:14:31 2026 as: nmap -n -Pn -sS -p- --min-rate 4000 --max-retries 2 --reason -oA sonuclar/once/ham/3_dmz_lan 10.10.10.20 10.10.20.1
+Host: 10.10.10.20 ()	Status: Up
+Host: 10.10.10.20 ()	Ports: 22/open/tcp//ssh///, 445/open/tcp//microsoft-ds///, 3306/open/tcp//mysql///	Ignored State: closed (65532)
+Host: 10.10.20.1 ()	Status: Up
+Host: 10.10.20.1 ()	Ports: 22/open/tcp//ssh///, 8443/open/tcp//https-alt///	Ignored State: closed (65533)
+# Nmap done at Mon Dec 28 04:14:32 2026 -- 2 IP addresses (2 hosts up) scanned in 1.40 seconds

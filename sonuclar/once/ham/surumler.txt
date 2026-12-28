@@ -1,0 +1,11 @@
+Nmap version 7.94SVN ( https://nmap.org )
+nftables v1.0.9 (Old Doc Yak #3)
+Linux 6.18.44-fc-v5796
+Ubuntu 24.04.5 LTS
+Python 3.13.18
+nginx version: nginx/1.24.0 (Ubuntu)
+Redis server v=7.0.15
+mariadbd  Ver 10.11.14-MariaDB-0ubuntu0.24.04.1 for debian-linux-gnu on x86_64 (Ubuntu 24.04)
+Version 4.19.5-Ubuntu
+OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024
+hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)

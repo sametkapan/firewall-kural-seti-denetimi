@@ -1,0 +1,181 @@
+# SONRA: sıkılaştırılmış kural seti
+# İlkeler: varsayılan reddet · en az yetki · özelden genele sıralama · her kuralda açıklama ve log
+# Açıklama biçimi:  [AMAÇ] ne / neden | sahip | gözden geçirme tarihi
+
+[genel]
+ad = "Sıkılaştırılmış kural seti"
+varsayilan = "block"
+
+[bolgeler]
+wan = "wan0"
+lan = "lan0"
+dmz = "dmz0"
+yonetim = "opt0"
+
+[takma_ad]
+firewall = ["203.0.113.1", "10.10.10.1", "10.10.20.1", "10.10.30.1"]
+ic_aglar = ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+lan_ag = ["10.10.10.0/24"]
+web_sunucu = ["10.10.20.10"]
+dns_sunucu = ["10.10.20.53"]
+dosya_sunucu = ["10.10.10.20"]
+yonetici_pc = ["10.10.30.10"]
+yonetilen_sunucular = ["10.10.20.10", "10.10.20.53", "10.10.10.20"]
+guncelleme_sunucu = ["203.0.113.80"]
+kara_liste = ["203.0.113.99"]
+
+[[nat]]
+id = "N1"
+port = 80
+hedef = "10.10.20.10"
+hedef_port = 80
+aciklama = "[YAYIN] HTTP -> DMZ web sunucusu | sahip: Web | gözden geçirme: 2027-06"
+[[nat]]
+id = "N2"
+port = 443
+hedef = "10.10.20.10"
+hedef_port = 443
+aciklama = "[YAYIN] HTTPS -> DMZ web sunucusu | sahip: Web | gözden geçirme: 2027-06"
+
+[[kural]]
+id = "S01"
+eylem = "block"
+bolge = "wan"
+kaynak = "kara_liste"
+hedef = "any"
+protokol = "any"
+port = "any"
+log = true
+aciklama = "[ENGEL] Bilinen kötü kaynaklar, tüm izinlerden önce | sahip: Güvenlik | gözden geçirme: 2027-01"
+
+[[kural]]
+id = "S02"
+eylem = "block"
+bolge = "wan"
+kaynak = "ic_aglar"
+hedef = "any"
+protokol = "any"
+port = "any"
+log = true
+aciklama = "[ENGEL] WAN'dan özel IP kaynaklı (sahte) paketler | sahip: Güvenlik | gözden geçirme: 2027-06"
+
+[[kural]]
+id = "S03"
+eylem = "pass"
+bolge = "wan"
+kaynak = "any"
+hedef = "web_sunucu"
+protokol = "tcp"
+port = "80,443"
+log = true
+aciklama = "[YAYIN] İnternetten web sitesine erişim | sahip: Web | gözden geçirme: 2027-06"
+
+[[kural]]
+id = "S04"
+eylem = "pass"
+bolge = "yonetim"
+kaynak = "yonetici_pc"
+hedef = "firewall"
+protokol = "tcp"
+port = "22,8443"
+log = true
+aciklama = "[YÖNETİM] Firewall SSH ve arayüzü, tek yönetici makinesinden | sahip: Sistem | gözden geçirme: 2027-03"
+
+[[kural]]
+id = "S05"
+eylem = "pass"
+bolge = "yonetim"
+kaynak = "yonetici_pc"
+hedef = "yonetilen_sunucular"
+protokol = "tcp"
+port = "22"
+log = true
+aciklama = "[YÖNETİM] Sunuculara SSH | sahip: Sistem | gözden geçirme: 2027-03"
+
+[[kural]]
+id = "S06"
+eylem = "pass"
+bolge = "lan"
+kaynak = "lan_ag"
+hedef = "dns_sunucu"
+protokol = "tcp/udp"
+port = "53"
+log = true
+aciklama = "[ALTYAPI] İstemcilerin DNS sorguları yalnızca kurum DNS'ine | sahip: Sistem | gözden geçirme: 2027-06"
+
+[[kural]]
+id = "S07"
+eylem = "pass"
+bolge = "lan"
+kaynak = "lan_ag"
+hedef = "web_sunucu"
+protokol = "tcp"
+port = "80,443"
+log = true
+aciklama = "[ERİŞİM] İstemcilerden kurum web sitesine | sahip: Web | gözden geçirme: 2027-06"
+
+[[kural]]
+id = "S08"
+eylem = "pass"
+bolge = "lan"
+kaynak = "lan_ag"
+hedef = "!ic_aglar"
+protokol = "tcp"
+port = "80,443"
+log = true
+aciklama = "[ERİŞİM] İstemcilerin internet gezintisi, iç ağlar hariç | sahip: Sistem | gözden geçirme: 2027-06"
+
+[[kural]]
+id = "S09"
+eylem = "pass"
+bolge = "dmz"
+kaynak = "web_sunucu"
+hedef = "dosya_sunucu"
+protokol = "tcp"
+port = "3306"
+log = true
+aciklama = "[UYGULAMA] Web uygulaması -> veritabanı | sahip: Web | gözden geçirme: 2027-03"
+
+[[kural]]
+id = "S10"
+eylem = "pass"
+bolge = "dmz"
+kaynak = "dns_sunucu"
+hedef = "!ic_aglar"
+protokol = "tcp/udp"
+port = "53"
+log = true
+aciklama = "[ALTYAPI] DNS sunucusunun dış sorguları | sahip: Sistem | gözden geçirme: 2027-06"
+
+[[kural]]
+id = "S11"
+eylem = "pass"
+bolge = "dmz"
+kaynak = "web_sunucu"
+hedef = "guncelleme_sunucu"
+protokol = "tcp"
+port = "443"
+log = true
+aciklama = "[BAKIM] Web sunucusunun paket güncellemeleri | sahip: Sistem | gözden geçirme: 2027-03"
+
+[[kural]]
+id = "S12"
+eylem = "pass"
+bolge = "yonetim"
+kaynak = "yonetici_pc"
+hedef = "any"
+protokol = "icmp"
+port = "any"
+log = true
+aciklama = "[TEŞHİS] Yönetici makinesinden ping | sahip: Sistem | gözden geçirme: 2027-06"
+
+[[kural]]
+id = "S99"
+eylem = "block"
+bolge = "any"
+kaynak = "any"
+hedef = "any"
+protokol = "any"
+port = "any"
+log = true
+aciklama = "[VARSAYILAN] Açıkça izin verilmeyen her şey reddedilir | sahip: Güvenlik | gözden geçirme: 2027-06"

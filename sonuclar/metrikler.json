@@ -1,0 +1,52 @@
+[
+ [
+  "Açık port: İnternet → firewall WAN IP",
+  8,
+  2
+ ],
+ [
+  "Açık port: İnternet → iç ağlar",
+  10,
+  2
+ ],
+ [
+  "Açık port: Ele geçmiş web sunucusu → LAN, firewall",
+  5,
+  1
+ ],
+ [
+  "Açık port: Ele geçmiş istemci → DMZ, firewall, internet",
+  14,
+  5
+ ],
+ [
+  "Denetim bulgusu (toplam)",
+  53,
+  0
+ ],
+ [
+  "Kritik bulgu",
+  16,
+  0
+ ],
+ [
+  "Ağırlıklı bulgu puanı",
+  246,
+  0
+ ],
+ [
+  "Engellenen yasak akış (/16)",
+  0,
+  16
+ ],
+ [
+  "Çalışan gerekli akış (/12)",
+  12,
+  12
+ ],
+ [
+  "Web sunucusuna ulaşan sahte paket (/5)",
+  5,
+  0
+ ]
+]

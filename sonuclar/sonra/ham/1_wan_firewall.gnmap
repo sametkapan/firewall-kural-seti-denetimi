@@ -1,0 +1,4 @@
+# Nmap 7.94SVN scan initiated Mon Dec 28 04:14:42 2026 as: nmap -n -Pn -sS -p- --min-rate 4000 --max-retries 2 --reason -sV -oA sonuclar/sonra/ham/1_wan_firewall 203.0.113.1
+Host: 203.0.113.1 ()	Status: Up
+Host: 203.0.113.1 ()	Ports: 80/open/tcp//http//nginx 1.24.0 (Ubuntu)/, 443/open/tcp//ssl|http//nginx 1.24.0 (Ubuntu)/	Ignored State: filtered (65533)
+# Nmap done at Mon Dec 28 04:15:27 2026 -- 1 IP address (1 host up) scanned in 45.30 seconds

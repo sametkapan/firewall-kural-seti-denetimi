@@ -1,0 +1,30 @@
+A01 İnternet -> web sitesi (HTTP)                    beklenen=pass  ölçülen=pass  kural=S03        UYGUN
+A02 İnternet -> web sitesi (HTTPS)                   beklenen=pass  ölçülen=pass  kural=S03        UYGUN
+A03 İstemci -> kurum DNS                             beklenen=pass  ölçülen=pass  kural=S06        UYGUN
+A04 İstemci -> internet HTTPS                        beklenen=pass  ölçülen=pass  kural=S08        UYGUN
+A05 İstemci -> kurum web sitesi                      beklenen=pass  ölçülen=pass  kural=S07        UYGUN
+A06 Web uygulaması -> veritabanı                     beklenen=pass  ölçülen=pass  kural=S09        UYGUN
+A07 Web sunucusu -> güncelleme sunucusu              beklenen=pass  ölçülen=pass  kural=S11        UYGUN
+A08 DNS sunucusu -> dış DNS                          beklenen=pass  ölçülen=pass  kural=S10        UYGUN
+A09 Yönetici -> firewall arayüzü                     beklenen=pass  ölçülen=pass  kural=S04        UYGUN
+A10 Yönetici -> firewall SSH                         beklenen=pass  ölçülen=pass  kural=S04        UYGUN
+A11 Yönetici -> web sunucusu SSH                     beklenen=pass  ölçülen=pass  kural=S05        UYGUN
+A12 Yönetici -> dosya sunucusu ping                  beklenen=pass  ölçülen=pass  kural=S12        UYGUN
+B01 İnternet -> firewall arayüzü                     beklenen=block ölçülen=block kural=S99        UYGUN
+B02 İnternet -> firewall SSH                         beklenen=block ölçülen=block kural=S99        UYGUN
+B03 İnternet -> web sunucusu SSH (NAT)               beklenen=block ölçülen=block kural=S99        UYGUN
+B04 İnternet -> FTP (NAT)                            beklenen=block ölçülen=block kural=S99        UYGUN
+B05 İnternet -> Redis (NAT)                          beklenen=block ölçülen=block kural=S99        UYGUN
+B06 İnternet -> veritabanı (NAT)                     beklenen=block ölçülen=block kural=S99        UYGUN
+B07 İnternet -> dosya paylaşımı (rota ile)           beklenen=block ölçülen=block kural=S99        UYGUN
+B08 Kara listedeki adres -> web sitesi               beklenen=block ölçülen=block kural=S01        UYGUN
+B09 Ele geçmiş web sunucusu -> dosya paylaşımı       beklenen=block ölçülen=block kural=S99        UYGUN
+B10 Ele geçmiş web sunucusu -> firewall arayüzü      beklenen=block ölçülen=block kural=S99        UYGUN
+B11 Ele geçmiş web sunucusu -> komuta sunucusu       beklenen=block ölçülen=block kural=S99        UYGUN
+B12 Ele geçmiş istemci -> komuta sunucusu            beklenen=block ölçülen=block kural=S99        UYGUN
+B13 İstemci -> dışarı SMTP (spam)                    beklenen=block ölçülen=block kural=S99        UYGUN
+B14 İstemci -> firewall arayüzü                      beklenen=block ölçülen=block kural=S99        UYGUN
+B15 İstemci -> Redis                                 beklenen=block ölçülen=block kural=S99        UYGUN
+B16 İstemci -> kurum dışı DNS                        beklenen=block ölçülen=block kural=S99        UYGUN
+
+Politikaya uygun: 28/28   Araç öngörüsü = ölçüm: 28/28

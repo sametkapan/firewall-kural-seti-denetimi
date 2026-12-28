@@ -1,0 +1,6 @@
+# Nmap 7.94SVN scan initiated Mon Dec 28 04:17:06 2026 as: nmap -n -Pn -sS -p- --min-rate 4000 --max-retries 2 --reason -oA sonuclar/sonra/ham/3_dmz_lan 10.10.10.20 10.10.20.1
+Host: 10.10.10.20 ()	Status: Up
+Host: 10.10.10.20 ()	Ports: 3306/open/tcp//mysql///	Ignored State: filtered (65534)
+Host: 10.10.20.1 ()	Status: Up
+Host: 10.10.20.1 ()	Ports: 	Ignored State: filtered (65535)
+# Nmap done at Mon Dec 28 04:18:12 2026 -- 2 IP addresses (2 hosts up) scanned in 66.03 seconds

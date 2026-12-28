@@ -1,0 +1,398 @@
+{
+ "ozet": {
+  "onem": {
+   "KRİTİK": 16,
+   "YÜKSEK": 5,
+   "ORTA": 12,
+   "DÜŞÜK": 20
+  },
+  "toplam": 53,
+  "puan": 246,
+  "denetim": {
+   "D01": 2,
+   "D02": 3,
+   "D03": 3,
+   "D04": 2,
+   "D05": 1,
+   "D06": 5,
+   "D07": 7,
+   "D08": 17,
+   "D09": 11,
+   "D10": 1,
+   "D11": 1
+  }
+ },
+ "bulgular": [
+  {
+   "denetim": "D01",
+   "onem": "KRİTİK",
+   "kural": "VARSAYILAN",
+   "ayrinti": "Hiçbir kurala uymayan trafik kabul ediliyor.",
+   "ilke": "Varsayılan reddet"
+  },
+  {
+   "denetim": "D06",
+   "onem": "KRİTİK",
+   "kural": "E02",
+   "ayrinti": "wan -> yönetim portları: 22 (SSH), 8443 (Firewall arayüzü).",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D06",
+   "onem": "KRİTİK",
+   "kural": "E03",
+   "ayrinti": "wan -> yönetim portları: 22 (SSH), 23 (Telnet), 3389 (RDP), 8443 (Firewall arayüzü).",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D07",
+   "onem": "KRİTİK",
+   "kural": "E03",
+   "ayrinti": "WAN -> 21 (FTP), 23 (Telnet), 139 (NetBIOS), 445 (SMB), 3306 (MySQL/MariaDB), 3389 (RDP), 5432 (PostgreSQL), 6379 (Redis).",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D04",
+   "onem": "KRİTİK",
+   "kural": "E04",
+   "ayrinti": "Engel kısmen etkisiz: üstteki E01, E02, E03 engellenmek istenen kaynağın trafiğini önce kabul ediyor.",
+   "ilke": "Kural sıralaması"
+  },
+  {
+   "denetim": "D07",
+   "onem": "KRİTİK",
+   "kural": "E05",
+   "ayrinti": "WAN -> 445 (SMB), 3306 (MySQL/MariaDB).",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D02",
+   "onem": "KRİTİK",
+   "kural": "E06",
+   "ayrinti": "lan bölgesinden her hedefe, her protokole izin.",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D04",
+   "onem": "KRİTİK",
+   "kural": "E07",
+   "ayrinti": "Üstteki E06 aynı trafiği önce kabul ettiği için bu kural hiç çalışmaz.",
+   "ilke": "Kural sıralaması"
+  },
+  {
+   "denetim": "D02",
+   "onem": "KRİTİK",
+   "kural": "E11",
+   "ayrinti": "yonetim bölgesinden her hedefe, her protokole izin.",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D02",
+   "onem": "KRİTİK",
+   "kural": "E12",
+   "ayrinti": "any bölgesinden her hedefe, her protokole izin.",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D06",
+   "onem": "KRİTİK",
+   "kural": "E12",
+   "ayrinti": "dmz, lan, wan -> yönetim portları: 22 (SSH), 23 (Telnet), 3389 (RDP), 8443 (Firewall arayüzü).",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D07",
+   "onem": "KRİTİK",
+   "kural": "E12",
+   "ayrinti": "WAN -> 21 (FTP), 23 (Telnet), 139 (NetBIOS), 445 (SMB), 3306 (MySQL/MariaDB), 3389 (RDP), 5432 (PostgreSQL), 6379 (Redis).",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D07",
+   "onem": "KRİTİK",
+   "kural": "N3",
+   "ayrinti": "Port yönlendirme SSH servisini yayınlıyor: WAN:2222 -> 10.10.20.10:22.",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D07",
+   "onem": "KRİTİK",
+   "kural": "N4",
+   "ayrinti": "Port yönlendirme FTP servisini yayınlıyor: WAN:21 -> 10.10.20.10:21.",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D07",
+   "onem": "KRİTİK",
+   "kural": "N5",
+   "ayrinti": "Port yönlendirme Redis servisini yayınlıyor: WAN:6379 -> 10.10.20.10:6379.",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D07",
+   "onem": "KRİTİK",
+   "kural": "N6",
+   "ayrinti": "Port yönlendirme MySQL/MariaDB servisini yayınlıyor: WAN:3306 -> 10.10.10.20:3306.",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D03",
+   "onem": "YÜKSEK",
+   "kural": "E03",
+   "ayrinti": "Kapsam çok geniş: 65535 port.",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D06",
+   "onem": "YÜKSEK",
+   "kural": "E06",
+   "ayrinti": "lan -> yönetim portları: 22 (SSH), 23 (Telnet), 3389 (RDP), 8443 (Firewall arayüzü).",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D03",
+   "onem": "YÜKSEK",
+   "kural": "E08",
+   "ayrinti": "Kapsam çok geniş: hedef sınırsız.",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D03",
+   "onem": "YÜKSEK",
+   "kural": "E09",
+   "ayrinti": "Kapsam çok geniş: tüm portlar.",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D06",
+   "onem": "YÜKSEK",
+   "kural": "E09",
+   "ayrinti": "dmz -> yönetim portları: 22 (SSH), 23 (Telnet), 3389 (RDP), 8443 (Firewall arayüzü).",
+   "ilke": "En az yetki"
+  },
+  {
+   "denetim": "D01",
+   "onem": "ORTA",
+   "kural": "VARSAYILAN",
+   "ayrinti": "Sonda açık ve loglanan bir 'hepsini reddet' kuralı yok.",
+   "ilke": "Varsayılan reddet"
+  },
+  {
+   "denetim": "D09",
+   "onem": "ORTA",
+   "kural": "E01",
+   "ayrinti": "Eşleşen bağlantılar kayda geçmiyor.",
+   "ilke": "Loglama"
+  },
+  {
+   "denetim": "D09",
+   "onem": "ORTA",
+   "kural": "E02",
+   "ayrinti": "Eşleşen bağlantılar kayda geçmiyor.",
+   "ilke": "Loglama"
+  },
+  {
+   "denetim": "D09",
+   "onem": "ORTA",
+   "kural": "E03",
+   "ayrinti": "Eşleşen bağlantılar kayda geçmiyor.",
+   "ilke": "Loglama"
+  },
+  {
+   "denetim": "D09",
+   "onem": "ORTA",
+   "kural": "E04",
+   "ayrinti": "Eşleşen bağlantılar kayda geçmiyor.",
+   "ilke": "Loglama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "ORTA",
+   "kural": "E05",
+   "ayrinti": "Açıklama boş.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D09",
+   "onem": "ORTA",
+   "kural": "E05",
+   "ayrinti": "Eşleşen bağlantılar kayda geçmiyor.",
+   "ilke": "Loglama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "ORTA",
+   "kural": "E06",
+   "ayrinti": "Açıklama boş.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D09",
+   "onem": "ORTA",
+   "kural": "E07",
+   "ayrinti": "Eşleşen bağlantılar kayda geçmiyor.",
+   "ilke": "Loglama"
+  },
+  {
+   "denetim": "D09",
+   "onem": "ORTA",
+   "kural": "E12",
+   "ayrinti": "Eşleşen bağlantılar kayda geçmiyor.",
+   "ilke": "Loglama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "ORTA",
+   "kural": "N3",
+   "ayrinti": "Açıklama boş.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D11",
+   "onem": "ORTA",
+   "kural": "WAN",
+   "ayrinti": "WAN'dan gelen özel IP kaynaklı paketler izinlerden önce engellenmiyor.",
+   "ilke": "Kural sıralaması"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "E01",
+   "ayrinti": "\"web\": amaç, sahip veya gözden geçirme tarihi eksik.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "E02",
+   "ayrinti": "\"uzaktan yönetim\": amaç, sahip veya gözden geçirme tarihi eksik.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "E03",
+   "ayrinti": "\"geçici, sonra daralt\": amaç, sahip veya gözden geçirme tarihi eksik. 'Geçici/test' ifadesi var ama bitiş tarihi yok.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "E04",
+   "ayrinti": "\"kara liste\": amaç, sahip veya gözden geçirme tarihi eksik.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D09",
+   "onem": "DÜŞÜK",
+   "kural": "E06",
+   "ayrinti": "Eşleşen bağlantılar kayda geçmiyor.",
+   "ilke": "Loglama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "E07",
+   "ayrinti": "\"dışarı spam/uzak kabuk engeli\": amaç, sahip veya gözden geçirme tarihi eksik.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D05",
+   "onem": "DÜŞÜK",
+   "kural": "E08",
+   "ayrinti": "Üstteki E06 aynı trafiği zaten kapsıyor.",
+   "ilke": "Kural sıralaması"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "E08",
+   "ayrinti": "\"dns\": amaç, sahip veya gözden geçirme tarihi eksik.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D09",
+   "onem": "DÜŞÜK",
+   "kural": "E08",
+   "ayrinti": "Eşleşen bağlantılar kayda geçmiyor.",
+   "ilke": "Loglama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "E09",
+   "ayrinti": "\"web db'ye erişsin\": amaç, sahip veya gözden geçirme tarihi eksik.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D09",
+   "onem": "DÜŞÜK",
+   "kural": "E09",
+   "ayrinti": "Eşleşen bağlantılar kayda geçmiyor.",
+   "ilke": "Loglama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "E11",
+   "ayrinti": "\"yönetim\": amaç, sahip veya gözden geçirme tarihi eksik.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D09",
+   "onem": "DÜŞÜK",
+   "kural": "E11",
+   "ayrinti": "Eşleşen bağlantılar kayda geçmiyor.",
+   "ilke": "Loglama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "E12",
+   "ayrinti": "\"test - silinecek\": amaç, sahip veya gözden geçirme tarihi eksik. 'Geçici/test' ifadesi var ama bitiş tarihi yok.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D10",
+   "onem": "DÜŞÜK",
+   "kural": "E10",
+   "ayrinti": "Devre dışı kural sette duruyor; yanlışlıkla açılabilir.",
+   "ilke": "Kural hijyeni"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "N1",
+   "ayrinti": "\"web\": amaç, sahip veya gözden geçirme tarihi eksik.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "N2",
+   "ayrinti": "\"web ssl\": amaç, sahip veya gözden geçirme tarihi eksik.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "N4",
+   "ayrinti": "\"ftp\": amaç, sahip veya gözden geçirme tarihi eksik.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "N5",
+   "ayrinti": "\"test\": amaç, sahip veya gözden geçirme tarihi eksik. 'Geçici/test' ifadesi var ama bitiş tarihi yok.",
+   "ilke": "Açıklama"
+  },
+  {
+   "denetim": "D08",
+   "onem": "DÜŞÜK",
+   "kural": "N6",
+   "ayrinti": "\"geliştirici evden bağlanacak\": amaç, sahip veya gözden geçirme tarihi eksik.",
+   "ilke": "Açıklama"
+  }
+ ]
+}

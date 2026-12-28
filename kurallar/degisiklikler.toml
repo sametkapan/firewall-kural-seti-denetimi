@@ -1,0 +1,67 @@
+# Gerekçeli değişiklik listesi. Her eski kural ve NAT satırı tam bir kez yer alır (tests/ bunu doğrular).
+
+[[degisiklik]]
+eski = ["VARSAYILAN", "E12"]
+yeni = ["S99"]
+islem = "Tersine çevrildi"
+gerekce = "Varsayılan izin, unutulan her servisi kendiliğinden açar. E12 \"test\" kuralı tüm bölgeleri birbirine bağlıyordu. Artık yazılı izni olmayan her şey reddedilip loglanıyor."
+[[degisiklik]]
+eski = ["E01", "N1", "N2"]
+yeni = ["S03", "N1", "N2"]
+islem = "Korundu, belgelendi"
+gerekce = "Web yayını gerçek bir iş gereksinimi. Kapsam zaten dardı; log, açıklama, sahip ve gözden geçirme tarihi eklendi."
+[[degisiklik]]
+eski = ["E02"]
+yeni = ["S04"]
+islem = "Taşındı"
+gerekce = "Yönetim arayüzü internete açıktı ve parola denemesine maruzdu. Erişim yalnızca yönetim bölgesindeki tek makineye verildi."
+[[degisiklik]]
+eski = ["E03", "N3", "N4", "N5"]
+yeni = ["S05"]
+islem = "Kaldırıldı"
+gerekce = "\"Geçici\" kural DMZ'nin bütün TCP portlarını açıyordu; FTP, parolasız Redis ve SSH internetten erişilebilirdi. Yalnızca SSH gereksinimi S05 ile yönetim bölgesinden karşılandı."
+[[degisiklik]]
+eski = ["E04"]
+yeni = ["S01"]
+islem = "Yukarı alındı"
+gerekce = "Kural doğruydu ama E01-E03'ün altında kaldığı için kara listedeki adres web sunucusuna erişebiliyordu. İlk sıraya alındı."
+[[degisiklik]]
+eski = ["E05", "N6"]
+yeni = []
+islem = "Kaldırıldı"
+gerekce = "Veritabanı ve SMB internete açılmamalı. Uzaktan geliştirme gerekiyorsa port açmak yerine VPN kullanılmalı."
+[[degisiklik]]
+eski = ["E06"]
+yeni = ["S06", "S07", "S08"]
+islem = "Daraltıldı"
+gerekce = "LAN'dan her yere izin, ele geçmiş bir istemcinin yönetim arayüzüne ve dışarıdaki komuta sunucusuna ulaşmasını sağlıyordu. Gerçek ihtiyaçlar olan DNS, web sitesi ve gezinti ayrı ayrı tanımlandı."
+[[degisiklik]]
+eski = ["E07"]
+yeni = ["S99"]
+islem = "Gereksizleşti"
+gerekce = "E06'nın altında olduğu için hiç çalışmıyordu. Varsayılan reddet 25 ve 4444 dahil tüm diğer çıkışları zaten kapsıyor; kara liste mantığından izin listesi mantığına geçildi."
+[[degisiklik]]
+eski = ["E08"]
+yeni = ["S06"]
+islem = "Daraltıldı"
+gerekce = "E06 yüzünden etkisizdi ve herhangi bir DNS sunucusuna izin veriyordu. Hedef kurum DNS sunucusuyla sınırlandı; büyük yanıtlar için TCP 53 eklendi."
+[[degisiklik]]
+eski = ["E09"]
+yeni = ["S09", "S10", "S11"]
+islem = "Daraltıldı"
+gerekce = "Web sunucusu ele geçirilirse tüm LAN açıktı. Tek kaynak, tek hedef, tek port (3306) bırakıldı. DMZ'nin dış DNS ve güncelleme ihtiyacı ayrı kurallara yazıldı."
+[[degisiklik]]
+eski = ["E10"]
+yeni = []
+islem = "Silindi"
+gerekce = "Devre dışı eski RDP kuralı yanlışlıkla etkinleştirilirse LAN'ı internete açar. Geçmiş, kural setinde değil sürüm kontrolünde tutulmalı."
+[[degisiklik]]
+eski = ["E11"]
+yeni = ["S04", "S05", "S12"]
+islem = "Daraltıldı"
+gerekce = "Yönetim bölgesindeki her cihaz her yere erişebiliyordu. Erişim tek makineye ve SSH, yönetim arayüzü, ping ile sınırlandı."
+[[degisiklik]]
+eski = []
+yeni = ["S02"]
+islem = "Eklendi"
+gerekce = "WAN'dan gelen ve kaynağı özel IP olan paketler ancak sahte olabilir; kaynak adresine güvenen kuralların aldatılmasını önler."
